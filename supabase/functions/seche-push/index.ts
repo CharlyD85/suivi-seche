@@ -8,7 +8,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { generateVapidKeys, sendPush, type VapidKeys } from "./webpush.ts";
 
-const SUBJECT = "https://suivi-seche.vercel.app";
+const SUBJECT = "https://suivi-seche-kappa.vercel.app";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
   db: { schema: "seche" },

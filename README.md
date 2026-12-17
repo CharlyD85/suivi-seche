@@ -1,6 +1,7 @@
 # Suivi sèche
 
 Appli perso de Charly : programme d'entraînement de la semaine (animations des exercices), séances à cocher, ressenti et remarques, courbe de poids, import Garmin et notifications push.
+Adresse : https://suivi-seche-kappa.vercel.app
 Stack : Next.js (Vercel) + Supabase (`apps-charly`, schéma `seche`) + GitHub — comme Nos Envies et BalanceHome.
 
 | Élément | Rôle |
