@@ -23,6 +23,7 @@ export default function Tracker({ userId, email }: { userId: string; email: stri
   const commentRef = useRef<HTMLTextAreaElement>(null);
   const logRef = useRef<Log | null>(null);
   logRef.current = log;
+  const scrolledToToday = useRef(false);
 
   const loadPlans = useCallback(async () => {
     const { data, error } = await supabase
@@ -80,6 +81,14 @@ export default function Tracker({ userId, email }: { userId: string; email: stri
   const cur = last ? last.kg : START_KG;
   const isCurrentWeek = plan && plan.week_id === currentPlanId(plans);
   const todayId = DAY_IDS[new Date().getDay()];
+
+  // À l'ouverture : défile directement jusqu'à la séance du jour (sauf lien direct, ex. #poids depuis une notification)
+  useEffect(() => {
+    if (scrolledToToday.current || !log || !plan || !isCurrentWeek) return;
+    scrolledToToday.current = true;
+    if (location.hash) return;
+    requestAnimationFrame(() => document.getElementById(`s-${todayId}`)?.scrollIntoView({ block: "start" }));
+  }, [log, plan, isCurrentWeek, todayId]);
 
   return (
     <main>

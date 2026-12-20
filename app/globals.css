@@ -53,7 +53,7 @@ a { color: var(--accent); }
 .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
 
 .sessions { display: grid; gap: 12px; }
-.session { display: grid; gap: 10px; border-left: 4px solid var(--line); }
+.session { display: grid; gap: 10px; border-left: 4px solid var(--line); scroll-margin-top: 12px; }
 .session.today { box-shadow: 0 0 0 2px var(--hi); }
 .session.st-done { border-left-color: var(--ok); }
 .session.st-partial { border-left-color: var(--mid); }
